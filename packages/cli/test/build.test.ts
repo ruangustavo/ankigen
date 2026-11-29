@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 
-import { readApkg } from "../../../test-support/read-apkg.ts";
-import { runCli } from "../../../test-support/run-cli.ts";
+import { readApkg } from "../../../scripts/test-support/read-apkg.ts";
+import { runCli } from "../../../scripts/test-support/run-cli.ts";
 
 const spanishSpec = {
   decks: [{ name: "Spanish", notes: [{ type: "basic", fields: { front: "hablar", back: "to speak" } }] }],

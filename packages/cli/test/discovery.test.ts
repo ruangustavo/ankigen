@@ -1,7 +1,7 @@
 import { tmpdir } from "node:os";
 import { expect, test } from "vitest";
 
-import { runCli } from "../../../test-support/run-cli.ts";
+import { runCli } from "../../../scripts/test-support/run-cli.ts";
 
 test("schema prints the JSON Schema of a package spec", async () => {
   const run = await runCli(["schema"], { cwd: tmpdir() });

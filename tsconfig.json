@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["packages/*/src", "packages/*/test", "test-support"]
+  "include": ["packages/*/src", "packages/*/test", "scripts/test-support"]
 }

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { PackageSpec } from "ankigen";
 import { expect, test } from "vitest";
 
-import { runCli } from "../../../test-support/run-cli.ts";
+import { runCli } from "../../../scripts/test-support/run-cli.ts";
 
 async function specDirectory(spec: PackageSpec): Promise<string> {
   const directory = await realpath(await mkdtemp(join(tmpdir(), "ankigen-cli-")));
