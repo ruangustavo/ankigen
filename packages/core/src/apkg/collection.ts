@@ -138,6 +138,11 @@ export async function buildCollection(decks: readonly Deck[], options: Collectio
     JSON.stringify(deckConfigs),
   ]);
 
+  database.run("BEGIN");
+
+  const insertNote = database.prepare("INSERT INTO notes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, '')");
+  const insertCard = database.prepare("INSERT INTO cards VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, '')");
+
   let noteId = firstId;
   let cardId = firstId;
   let due = 0;
@@ -150,7 +155,7 @@ export async function buildCollection(decks: readonly Deck[], options: Collectio
       const sortField = stripHtml(note.values[0] ?? "");
       const checksum = Number.parseInt((await sha1Hex(sortField)).slice(0, csumHexLength), 16);
 
-      database.run("INSERT INTO notes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, '')", [
+      insertNote.run([
         noteId,
         await stableGuid(identityOf(note)),
         modelIds.get(note.noteType) ?? 0,
@@ -165,7 +170,7 @@ export async function buildCollection(decks: readonly Deck[], options: Collectio
       for (const ord of cardOrdinals(note)) {
         cardId += 1;
         due += 1;
-        database.run("INSERT INTO cards VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, '')", [
+        insertCard.run([
           cardId,
           noteId,
           deckId,
@@ -178,6 +183,10 @@ export async function buildCollection(decks: readonly Deck[], options: Collectio
       }
     }
   }
+
+  insertNote.free();
+  insertCard.free();
+  database.run("COMMIT");
 
   const bytes = database.export();
   database.close();
