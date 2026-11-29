@@ -20,8 +20,7 @@ None of them is on npm yet. To try them, clone the repo and run `bun install && 
 | A random guid duplicates notes on re-import | The guid comes from the first field (or a `key` you choose), so re-importing updates the note |
 | A template typo like `{{Meanin}}` gives you blank cards | `noteType()` throws and names the field |
 | You count cloze cards yourself | Card ordinals come from the `{{cN::}}` numbers |
-| Output depends on the clock | Same input and same `now` give the same bytes |
-| Python, writes to disk | Returns bytes, so it also runs in a browser tab or a Worker |
+| Python, writes to disk | Returns bytes, so it also runs in a browser tab or an edge runtime |
 
 ## SDK
 
@@ -51,7 +50,7 @@ const spanish = createPackage({
 await toFile(spanish, "spanish.apkg");
 ```
 
-`vocab.note()` knows its fields from the `fields` array, so a missing or misspelled field fails to compile. You don't need `as const`.
+`vocab.note()` knows its fields from the `fields` array, so a missing or misspelled field fails to compile.
 
 Built-in note types: `basic`, `basicReversed` (one card each way), `typeIn` (you type the answer) and `cloze`. Templates whose front would come out empty make no card, the same as in Anki.
 
@@ -129,7 +128,7 @@ Tools:
 
 ## Send to Anki
 
-With the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on installed and Anki open, decks skip the File > Import step:
+`push` sends a deck to the Anki running on your machine, so you don't import a file by hand. Anki has to be open with the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on installed:
 
 ```sh
 ankigen push spanish.json                                 # default: http://127.0.0.1:8765
@@ -150,30 +149,7 @@ The MCP server reads the address from `ANKICONNECT_URL`:
 claude mcp add ankigen -e ANKICONNECT_URL=http://127.0.0.1:8765 -- node /path/to/ankigen/packages/mcp/dist/main.js
 ```
 
-ankigen builds the same `.apkg` that `build` writes and asks AnkiConnect to import it (`importPackage`), so Anki applies the same rules as a manual import. `toAnki` lives in `ankigen/node` because it writes the package to a temporary file that Anki reads.
-
-## Runtimes
-
-The core runs on Node, Bun, browsers and edge runtimes, because every dependency it uses exists in all four:
-
-| Choice | Why it runs everywhere | Rejected |
-|---|---|---|
-| sql.js with the WASM embedded | WASM runs everywhere, and the embedded build needs no file to fetch | `node:sqlite`, `bun:sqlite`: server only |
-| fflate | Pure JS zip | `node:zlib`: missing in browsers and Workers |
-| Web Crypto | Standard web API | `node:crypto` |
-| Zod | Pure JS | |
-
-Cloudflare Workers don't allow compiling WASM from bytes at runtime. Import the `.wasm` as a module and pass it in:
-
-```ts
-import sqlWasm from "sql.js/dist/sql-wasm.wasm";
-
-const bytes = await pkg.toBytes({ wasm: sqlWasm });
-```
-
-This path has no automated test yet.
-
-Disk access lives in `ankigen/node`, so the main entry has no `node:` imports.
+Under the hood, ankigen builds the same `.apkg` as `build` and asks AnkiConnect to import it with `importPackage`. Anki treats it like a manual import, so sending a note again updates it instead of adding a copy. `toAnki` is in `ankigen/node` because Anki reads the package from a temporary file.
 
 ## Development
 
