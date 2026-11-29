@@ -41,3 +41,7 @@ export type { BuildReport, PackageSummary } from "./anki-package.ts";
 export { noteType } from "./custom-note-type.ts";
 
 export type { CustomNoteType, FieldValues, NoteTypeDefinition } from "./custom-note-type.ts";
+
+export { defaultAnkiConnectUrl, describeAnkiConnectFailure } from "./anki-connect.ts";
+
+export type { AnkiConnectFailure, AnkiConnectOptions, PushReport, PushResult } from "./anki-connect.ts";

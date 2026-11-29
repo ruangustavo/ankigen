@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const cliEntry = fileURLToPath(new URL("../packages/cli/src/main.ts", import.meta.url));
+const cliEntry = fileURLToPath(new URL("../../packages/cli/src/main.ts", import.meta.url));
 
 export type CliRun = {
   readonly exitCode: number;

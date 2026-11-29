@@ -2,6 +2,7 @@ import { Command, CommanderError, Option } from "@commander-js/extra-typings";
 
 import { buildCommand } from "./commands/build.ts";
 import { noteTypesCommand, schemaCommand } from "./commands/discovery.ts";
+import { pushCommand } from "./commands/push.ts";
 import { validateCommand } from "./commands/validate.ts";
 import { helpCatalog } from "./help-catalog.ts";
 import { outputFormats, printFailure, printJson, resolveFormat } from "./output.ts";
@@ -21,6 +22,7 @@ const program = new Command("ankigen")
     },
   })
   .addCommand(buildCommand(format))
+  .addCommand(pushCommand(format))
   .addCommand(validateCommand(format))
   .addCommand(schemaCommand())
   .addCommand(noteTypesCommand(format));

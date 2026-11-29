@@ -6,7 +6,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { expect, test } from "vitest";
 
-import { readApkg } from "../../../test-support/read-apkg.ts";
+import { readApkg } from "../../../scripts/test-support/read-apkg.ts";
 import { createServer } from "../src/server.ts";
 
 async function connectedClient(): Promise<Client> {

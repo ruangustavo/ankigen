@@ -2,8 +2,15 @@ import { readFile } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { describeBuiltInNoteTypes, packageFromSpec, packageSpecSchema, type SpecIssue } from "ankigen";
-import { toFile } from "ankigen/node";
+import {
+  defaultAnkiConnectUrl,
+  describeAnkiConnectFailure,
+  describeBuiltInNoteTypes,
+  packageFromSpec,
+  packageSpecSchema,
+  type SpecIssue,
+} from "ankigen";
+import { toAnki, toFile } from "ankigen/node";
 import { z } from "zod";
 
 const serverVersion = "0.0.0";
@@ -11,6 +18,12 @@ const serverVersion = "0.0.0";
 const buildReport = {
   path: z.string().describe("Absolute path of the written .apkg"),
   notes: z.number().describe("Number of notes written"),
+  cards: z.number().describe("Number of cards Anki will create"),
+  warnings: z.array(z.string()),
+};
+
+const pushReport = {
+  notes: z.number().describe("Number of notes sent to Anki"),
   cards: z.number().describe("Number of cards Anki will create"),
   warnings: z.array(z.string()),
 };
@@ -41,7 +54,11 @@ function failure(message: string, issues: readonly SpecIssue[]) {
   };
 }
 
-export function createServer(): McpServer {
+export type ServerOptions = {
+  readonly ankiConnectUrl?: string | undefined;
+};
+
+export function createServer(options: ServerOptions = {}): McpServer {
   const server = new McpServer({ name: "ankigen", version: serverVersion });
 
   server.registerTool(
@@ -72,6 +89,28 @@ export function createServer(): McpServer {
         content: [{ type: "text", text: JSON.stringify(report, null, 2) }],
         structuredContent: report,
       };
+    },
+  );
+
+  server.registerTool(
+    "push_to_anki",
+    {
+      title: "Send deck to Anki",
+      description:
+        "Send a package spec straight into the user's running Anki through the AnkiConnect add-on. Anki must be open with AnkiConnect installed. If Anki is not reachable, offer create_apkg instead.",
+      inputSchema: { package: packageSpecSchema },
+      outputSchema: pushReport,
+    },
+    async ({ package: spec }) => {
+      const result = await packageFromSpec(spec, { readMediaFile: readAbsoluteMediaFile });
+
+      if (!result.ok) return failure("The package spec is invalid", result.issues);
+
+      const pushed = await toAnki(result.package, { url: options.ankiConnectUrl ?? defaultAnkiConnectUrl });
+
+      if (!pushed.ok) return failure(describeAnkiConnectFailure(pushed.failure), []);
+
+      return { content: [{ type: "text", text: JSON.stringify(pushed.report, null, 2) }], structuredContent: pushed.report };
     },
   );
 

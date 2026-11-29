@@ -1,7 +1,7 @@
 import { tmpdir } from "node:os";
 import { expect, test } from "vitest";
 
-import { runCli } from "../../../test-support/run-cli.ts";
+import { runCli } from "../../../scripts/test-support/run-cli.ts";
 
 test("schema prints the JSON Schema of a package spec", async () => {
   const run = await runCli(["schema"], { cwd: tmpdir() });
@@ -35,6 +35,7 @@ test("--help --format json describes every command and option for agents", async
   expect(catalog.name).toBe("ankigen");
   expect(catalog.commands.map((command: { name: string }) => command.name)).toEqual([
     "build",
+    "push",
     "validate",
     "schema",
     "note-types",

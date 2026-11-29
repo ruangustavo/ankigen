@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { basic, cloze, createPackage, typeIn } from "../src/index.ts";
-import { importIntoAnki } from "../../../test-support/anki.ts";
+import { importIntoAnki } from "../../../scripts/test-support/anki.ts";
 
 function visibleText(html: string): string {
   return html.replaceAll(/<[^>]*>/gu, "").trim();
