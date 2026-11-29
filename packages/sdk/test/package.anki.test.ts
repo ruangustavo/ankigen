@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { basic, createPackage } from "../src/index.ts";
-import { importIntoAnki } from "./support/anki.ts";
+import { importIntoAnki } from "../../../test-support/anki.ts";
 
 test("Anki imports a basic note and renders its card", async () => {
   const spanish = createPackage({

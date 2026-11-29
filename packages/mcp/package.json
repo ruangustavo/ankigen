@@ -1,0 +1,21 @@
+{
+  "name": "@ankigen/mcp",
+  "version": "0.0.0",
+  "description": "MCP server for generating Anki decks (.apkg)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ankigen-mcp": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/server.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ankigen": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

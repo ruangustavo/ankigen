@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ankigen in the browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>ankigen in the browser</h1>
+      <p>Everything runs in this tab. Nothing is uploaded.</p>
+      <form id="deck-form">
+        <label>
+          Deck name
+          <input name="deck" value="Spanish::Verbs" required />
+        </label>
+        <label>
+          Cards, one per line as <code>front :: back</code>
+          <textarea name="cards" rows="6" required>hablar :: to speak
+comer :: to eat
+vivir :: to live</textarea>
+        </label>
+        <button type="submit">Download .apkg</button>
+        <output id="status" aria-live="polite"></output>
+      </form>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

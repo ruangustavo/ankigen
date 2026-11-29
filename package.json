@@ -18,11 +18,15 @@
   "devDependencies": {
     "@oxlint/plugins": "1.95.0",
     "@types/node": "26.6.11",
+    "@types/sql.js": "1.16.1",
     "@vitest/browser": "5.1.2",
     "@vitest/browser-playwright": "5.1.2",
+    "fflate": "0.8.3",
     "oxlint": "1.95.0",
     "playwright": "1.65.1",
+    "sql.js": "1.17.0",
     "typescript": "7.0.2",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
   }
 }

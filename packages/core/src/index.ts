@@ -13,3 +13,9 @@ export { basic } from "./note.ts";
 export type { BasicFields, Note, NoteOptions } from "./note.ts";
 
 export type { CardTemplate, NoteField, NoteType } from "./note-type.ts";
+
+export { packageFromSpec, packageSpecSchema, parsePackageSpec } from "./package-spec.ts";
+
+export type { PackageSpec, SpecIssue, SpecResult } from "./package-spec.ts";
+
+export type { BuildReport, PackageSummary } from "./anki-package.ts";

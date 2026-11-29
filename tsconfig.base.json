@@ -1,6 +1,10 @@
 {
   "compilerOptions": {
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "target": "ES2023",
     "module": "Preserve",
     "moduleDetection": "force",
@@ -14,6 +18,11 @@
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "exactOptionalPropertyTypes": true,
-    "types": []
+    "types": [],
+    "paths": {
+      "sql.js/dist/sql-wasm-inline.js": [
+        "./node_modules/@types/sql.js/index.d.ts"
+      ]
+    }
   }
 }

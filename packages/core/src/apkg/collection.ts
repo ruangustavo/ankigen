@@ -1,5 +1,5 @@
 import type { Deck } from "../deck.ts";
-import type { Note } from "../note.ts";
+import { cardOrdinals, type Note } from "../note.ts";
 import type { NoteType } from "../note-type.ts";
 import { sha1Hex, stableGuid, stableId } from "../stable-id.ts";
 import { stripHtml } from "./html.ts";
@@ -165,7 +165,7 @@ export async function buildCollection(decks: readonly Deck[], options: Collectio
         checksum,
       ]);
 
-      for (const ord of note.noteType.templates.keys()) {
+      for (const ord of cardOrdinals(note)) {
         cardId += 1;
         due += 1;
         database.run("INSERT INTO cards VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, '')", [

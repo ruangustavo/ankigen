@@ -2,7 +2,7 @@ import { buildArchive, type MediaFile } from "./apkg/archive.ts";
 import { buildCollection } from "./apkg/collection.ts";
 import type { WasmSource } from "./apkg/sql.ts";
 import type { Deck } from "./deck.ts";
-import type { Note } from "./note.ts";
+import { cardOrdinals, type Note } from "./note.ts";
 
 export type DeckInput = {
   readonly name: string;
@@ -20,10 +20,21 @@ export type ToBytesOptions = {
   readonly wasm?: WasmSource;
 };
 
+export type PackageSummary = {
+  readonly notes: number;
+  readonly cards: number;
+};
+
+export type BuildReport = PackageSummary & {
+  readonly path: string;
+  readonly warnings: readonly string[];
+};
+
 export type AnkiPackage = {
   readonly decks: readonly Deck[];
+  readonly summary: PackageSummary;
   readonly media: readonly MediaFile[];
-  readonly toBytes: (options?: ToBytesOptions) => Promise<Uint8Array>;
+  readonly toBytes: (options?: ToBytesOptions) => Promise<Uint8Array<ArrayBuffer>>;
 };
 
 export function createPackage(input: PackageInput): AnkiPackage {
@@ -34,9 +45,12 @@ export function createPackage(input: PackageInput): AnkiPackage {
   }));
 
   const media = input.media ?? [];
+  const notes = decks.flatMap((deck) => deck.notes);
+  const summary = { notes: notes.length, cards: notes.flatMap(cardOrdinals).length };
 
   return {
     decks,
+    summary,
     media,
     async toBytes(options = {}) {
       const collection = await buildCollection(decks, {

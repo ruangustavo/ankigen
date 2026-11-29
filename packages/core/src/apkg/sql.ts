@@ -20,7 +20,5 @@ export function loadSql(wasm: WasmSource | null): Promise<SqlJsStatic> {
 
   if (wasm !== null) return initSqlJs({ wasmBinary: wasm });
 
-  embeddedSql ??= initSqlJs();
-
-  return embeddedSql;
+  return (embeddedSql ??= initSqlJs());
 }

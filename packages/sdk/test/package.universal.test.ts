@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { basic, createPackage } from "../src/index.ts";
-import { readApkg } from "./support/read-apkg.ts";
+import { readApkg } from "../../../test-support/read-apkg.ts";
 
 test("a basic note becomes one note with one card in its deck", async () => {
   const spanish = createPackage({

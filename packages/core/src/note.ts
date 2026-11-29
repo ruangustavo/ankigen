@@ -1,8 +1,8 @@
 import { basicNoteType, type NoteType } from "./note-type.ts";
 
 export type NoteOptions = {
-  readonly tags?: readonly string[];
-  readonly key?: string;
+  readonly tags?: readonly string[] | undefined;
+  readonly key?: string | undefined;
 };
 
 export type Note = {
@@ -24,4 +24,8 @@ export function basic(fields: BasicFields, options: NoteOptions = {}): Note {
     tags: options.tags ?? [],
     key: options.key ?? null,
   };
+}
+
+export function cardOrdinals(note: Note): readonly number[] {
+  return [...note.noteType.templates.keys()];
 }

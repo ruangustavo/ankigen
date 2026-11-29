@@ -1,0 +1,20 @@
+{
+  "name": "@ankigen/cli",
+  "version": "0.0.0",
+  "description": "Command-line interface for generating Anki decks (.apkg)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ankigen": "./src/main.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@commander-js/extra-typings": "15.1.0",
+    "@vercel/detect-agent": "1.2.7",
+    "ankigen": "workspace:*",
+    "commander": "15.1.0",
+    "picocolors": "1.1.1"
+  }
+}

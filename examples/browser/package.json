@@ -1,0 +1,12 @@
+{
+  "name": "@ankigen/example-browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --port 4173 ./index.html",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "ankigen": "workspace:*"
+  }
+}
