@@ -43,7 +43,7 @@ export async function startFakeAnkiConnect(options: FakeAnkiConnectOptions = {})
       importedPackages.push(new Uint8Array(await readFile(path)));
     }
 
-    const result = request.action === "version" ? 6 : true;
+    const result = true;
     const error = request.action === "importPackage" ? (options.importError ?? null) : null;
     const body = error === null ? { result, error: null } : { result: null, error };
 

@@ -11,10 +11,6 @@ export async function toFile(pkg: AnkiPackage, path: string, options: ToBytesOpt
 
 export async function toAnki(pkg: AnkiPackage, options: AnkiConnectOptions = {}): Promise<PushResult> {
   const connection = connectionOf(options);
-  const version = await invokeAnkiConnect(connection, { action: "version" });
-
-  if (!version.ok) return version;
-
   const directory = await mkdtemp(join(tmpdir(), "ankigen-"));
   const path = join(directory, "package.apkg");
 

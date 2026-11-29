@@ -14,7 +14,7 @@ export function buildArchive(collection: Uint8Array, media: readonly MediaFile[]
   };
 
   for (const [index, file] of media.entries()) {
-    entries[String(index)] = file.data;
+    entries[String(index)] = [file.data, { level: 0 }];
   }
 
   return new Uint8Array(zipSync(entries, { mtime: now }));

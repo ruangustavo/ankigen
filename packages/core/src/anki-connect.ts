@@ -39,9 +39,7 @@ export function connectionOf(options: AnkiConnectOptions): AnkiConnection {
   return { url: options.url ?? defaultAnkiConnectUrl, key: options.key ?? null };
 }
 
-export type AnkiConnectAction =
-  | { readonly action: "version" }
-  | { readonly action: "importPackage"; readonly params: { readonly path: string } };
+export type AnkiConnectAction = { readonly action: "importPackage"; readonly params: { readonly path: string } };
 
 type AnkiConnectRequest = AnkiConnectAction & {
   readonly version: number;
