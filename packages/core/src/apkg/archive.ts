@@ -5,7 +5,7 @@ export type MediaFile = {
   readonly data: Uint8Array;
 };
 
-export function buildArchive(collection: Uint8Array, media: readonly MediaFile[]): Uint8Array<ArrayBuffer> {
+export function buildArchive(collection: Uint8Array, media: readonly MediaFile[], now: Date): Uint8Array<ArrayBuffer> {
   const manifest = Object.fromEntries(media.map((file, index) => [String(index), file.name]));
 
   const entries: Zippable = {
@@ -17,5 +17,5 @@ export function buildArchive(collection: Uint8Array, media: readonly MediaFile[]
     entries[String(index)] = file.data;
   }
 
-  return new Uint8Array(zipSync(entries));
+  return new Uint8Array(zipSync(entries, { mtime: now }));
 }

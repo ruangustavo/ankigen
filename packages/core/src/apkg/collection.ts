@@ -1,5 +1,5 @@
 import type { Deck } from "../deck.ts";
-import { cardOrdinals, type Note } from "../note.ts";
+import { cardOrdinals, identityOf } from "../note.ts";
 import type { NoteType } from "../note-type.ts";
 import { sha1Hex, stableGuid, stableId } from "../stable-id.ts";
 import { stripHtml } from "./html.ts";
@@ -98,10 +98,6 @@ function tagsColumn(tags: readonly string[]): string {
   return tags.length === 0 ? "" : ` ${tags.join(" ")} `;
 }
 
-function guidKeyOf(note: Note): string {
-  return note.key ?? `${note.noteType.name}${fieldSeparator}${note.values[0] ?? ""}`;
-}
-
 export type CollectionOptions = {
   readonly now: Date;
   readonly wasm: WasmSource | null;
@@ -155,7 +151,7 @@ export async function buildCollection(decks: readonly Deck[], options: Collectio
 
       database.run("INSERT INTO notes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, '')", [
         noteId,
-        await stableGuid(guidKeyOf(note)),
+        await stableGuid(identityOf(note)),
         modelIds.get(note.noteType) ?? 0,
         modifiedAt,
         unsyncedUsn,

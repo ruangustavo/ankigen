@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { createPackage, type AnkiPackage } from "./anki-package.ts";
+import type { SpecIssue } from "./ankigen-error.ts";
 import { basic } from "./note.ts";
 
 const noteOptionsSpec = {
@@ -34,11 +35,6 @@ export const packageSpecSchema = z
   .strict();
 
 export type PackageSpec = z.infer<typeof packageSpecSchema>;
-
-export type SpecIssue = {
-  readonly path: string;
-  readonly message: string;
-};
 
 export type SpecResult = { readonly ok: true; readonly package: AnkiPackage } | { readonly ok: false; readonly issues: readonly SpecIssue[] };
 
