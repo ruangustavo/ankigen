@@ -83,6 +83,7 @@ createPackage({
 ```sh
 ankigen build spanish.json -o spanish.apkg
 cat spanish.json | ankigen build - -o spanish.apkg
+ankigen push spanish.json    # straight into the open Anki, see "Send to Anki"
 ankigen validate spanish.json
 ankigen schema          # JSON Schema of the spec
 ankigen note-types      # built-in types and their fields
@@ -120,10 +121,36 @@ claude mcp add ankigen -- node /path/to/ankigen/packages/mcp/dist/main.js
 Tools:
 
 - `create_apkg { package, outputPath }` writes the deck and returns the note and card counts.
+- `push_to_anki { package }` sends the deck to the open Anki (see "Send to Anki").
 - `validate_package { package }` checks a spec without writing anything.
 - `list_note_types` lists the built-in types and their fields.
 
 `package` uses the same schema as the CLI spec. `outputPath` and media paths must be absolute.
+
+## Send to Anki
+
+With the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on installed and Anki open, decks skip the File > Import step:
+
+```sh
+ankigen push spanish.json                                 # default: http://127.0.0.1:8765
+ankigen push spanish.json --anki-url http://127.0.0.1:9000
+```
+
+```ts
+import { toAnki } from "ankigen/node";
+
+const result = await toAnki(spanish, { url: "http://127.0.0.1:8765", key: "optional api key" });
+
+if (!result.ok) console.error(result.failure.kind); // "unreachable" | "not-anki-connect" | "rejected"
+```
+
+The MCP server reads the address from `ANKICONNECT_URL`:
+
+```sh
+claude mcp add ankigen -e ANKICONNECT_URL=http://127.0.0.1:8765 -- node /path/to/ankigen/packages/mcp/dist/main.js
+```
+
+ankigen builds the same `.apkg` that `build` writes and asks AnkiConnect to import it (`importPackage`), so Anki applies the same rules as a manual import. `toAnki` lives in `ankigen/node` because it writes the package to a temporary file that Anki reads.
 
 ## Runtimes
 

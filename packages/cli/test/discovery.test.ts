@@ -35,6 +35,7 @@ test("--help --format json describes every command and option for agents", async
   expect(catalog.name).toBe("ankigen");
   expect(catalog.commands.map((command: { name: string }) => command.name)).toEqual([
     "build",
+    "push",
     "validate",
     "schema",
     "note-types",

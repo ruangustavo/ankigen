@@ -1,5 +1,5 @@
 import { determineAgent } from "@vercel/detect-agent";
-import type { BuildReport, NoteTypeDescription, PackageSpecJsonSchema, PackageSummary } from "ankigen";
+import type { BuildReport, NoteTypeDescription, PackageSpecJsonSchema, PackageSummary, PushReport } from "ankigen";
 import pc from "picocolors";
 
 import type { HelpCatalog } from "./help-catalog.ts";
@@ -46,7 +46,7 @@ export type NoteTypeCatalog = {
   readonly noteTypes: readonly NoteTypeDescription[];
 };
 
-export type CliReport = BuildReport | ValidationReport | NoteTypeCatalog | PackageSpecJsonSchema | HelpCatalog;
+export type CliReport = BuildReport | PushReport | ValidationReport | NoteTypeCatalog | PackageSpecJsonSchema | HelpCatalog;
 
 export function printJson(value: CliReport): void {
   process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
