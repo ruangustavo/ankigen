@@ -1,6 +1,6 @@
 import { buildArchive, type MediaFile } from "./apkg/archive.ts";
 import { buildCollection } from "./apkg/collection.ts";
-import type { WasmSource } from "./apkg/sql.ts";
+import type { WasmSource } from "./apkg/wasm-source.ts";
 import type { Deck } from "./deck.ts";
 import { missingMediaWarnings } from "./media.ts";
 import { AnkigenError, type SpecIssue } from "./ankigen-error.ts";

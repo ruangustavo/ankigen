@@ -4,7 +4,7 @@ export type { AnkiPackage, DeckInput, PackageInput, ToBytesOptions } from "./ank
 
 export type { MediaFile } from "./apkg/archive.ts";
 
-export type { WasmSource } from "./apkg/sql.ts";
+export type { WasmSource } from "./apkg/wasm-source.ts";
 
 export type { Deck } from "./deck.ts";
 
@@ -14,9 +14,23 @@ export type { BasicFields, ClozeFields, Note, NoteOptions } from "./note.ts";
 
 export type { CardTemplate, NoteField, NoteType } from "./note-type.ts";
 
-export { packageFromSpec, packageSpecSchema, parsePackageSpec } from "./package-spec.ts";
+export {
+  builtInNoteTypes,
+  describeBuiltInNoteTypes,
+  packageFromSpec,
+  packageSpecJsonSchema,
+  packageSpecSchema,
+  parsePackageSpec,
+} from "./package-spec.ts";
 
-export type { PackageSpec, SpecResult } from "./package-spec.ts";
+export type {
+  NoteTypeDescription,
+  PackageSpec,
+  PackageSpecJsonSchema,
+  ReadMediaFile,
+  SpecOptions,
+  SpecResult,
+} from "./package-spec.ts";
 
 export { AnkigenError } from "./ankigen-error.ts";
 

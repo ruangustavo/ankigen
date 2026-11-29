@@ -1,7 +1,8 @@
 import type { SqlJsStatic } from "sql.js";
 import initSqlJs from "sql.js/dist/sql-wasm-inline.js";
 
-export type WasmSource = WebAssembly.Module | ArrayBuffer;
+import type { WasmSource } from "./wasm-source.ts";
+
 
 let embeddedSql: Promise<SqlJsStatic> | null = null;
 

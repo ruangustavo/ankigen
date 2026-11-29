@@ -5,16 +5,19 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "ankigen": "./src/main.ts"
+    "ankigen": "./dist/main.js"
   },
   "scripts": {
+    "build": "rm -rf dist && bun build src/main.ts --target node --format esm --conditions ankigen-source --banner '#!/usr/bin/env node' --outfile dist/main.js",
     "typecheck": "tsc -p ."
   },
-  "dependencies": {
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
     "@commander-js/extra-typings": "15.1.0",
     "@vercel/detect-agent": "1.2.7",
     "ankigen": "workspace:*",
-    "commander": "15.1.0",
     "picocolors": "1.1.1"
   }
 }

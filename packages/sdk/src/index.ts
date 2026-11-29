@@ -1,1 +1,1 @@
-export * from "@ankigen/core";
+export * from "../../core/src/index.ts";

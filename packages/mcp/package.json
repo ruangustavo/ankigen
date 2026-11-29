@@ -5,15 +5,16 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "ankigen-mcp": "./src/main.ts"
-  },
-  "exports": {
-    ".": "./src/server.ts"
+    "ankigen-mcp": "./dist/main.js"
   },
   "scripts": {
+    "build": "rm -rf dist && bun build src/main.ts --target node --format esm --conditions ankigen-source --banner '#!/usr/bin/env node' --outfile dist/main.js",
     "typecheck": "tsc -p ."
   },
-  "dependencies": {
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "ankigen": "workspace:*",
     "zod": "4.6.7"

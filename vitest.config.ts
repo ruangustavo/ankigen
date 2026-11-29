@@ -4,7 +4,11 @@ import { defineConfig } from "vitest/config";
 const ankiTests = "packages/**/*.anki.test.ts";
 const universalTests = "packages/sdk/test/**/*.universal.test.ts";
 
+const sourceCondition = "ankigen-source";
+
 export default defineConfig({
+  resolve: { conditions: [sourceCondition, "module", "browser", "development|production"] },
+  ssr: { resolve: { conditions: [sourceCondition, "module", "node", "development|production"] } },
   test: {
     projects: [
       {

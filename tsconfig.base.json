@@ -23,6 +23,9 @@
       "sql.js/dist/sql-wasm-inline.js": [
         "./node_modules/@types/sql.js/index.d.ts"
       ]
-    }
+    },
+    "customConditions": [
+      "ankigen-source"
+    ]
   }
 }

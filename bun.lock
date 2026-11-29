@@ -25,17 +25,22 @@
         "ankigen": "workspace:*",
       },
     },
+    "examples/sdk": {
+      "name": "@ankigen/example-sdk",
+      "dependencies": {
+        "ankigen": "workspace:*",
+      },
+    },
     "packages/cli": {
       "name": "@ankigen/cli",
       "version": "0.0.0",
       "bin": {
-        "ankigen": "./src/main.ts",
+        "ankigen": "./dist/main.js",
       },
-      "dependencies": {
+      "devDependencies": {
         "@commander-js/extra-typings": "15.1.0",
         "@vercel/detect-agent": "1.2.7",
         "ankigen": "workspace:*",
-        "commander": "15.1.0",
         "picocolors": "1.1.1",
       },
     },
@@ -55,9 +60,9 @@
       "name": "@ankigen/mcp",
       "version": "0.0.0",
       "bin": {
-        "ankigen-mcp": "./src/main.ts",
+        "ankigen-mcp": "./dist/main.js",
       },
-      "dependencies": {
+      "devDependencies": {
         "@modelcontextprotocol/sdk": "1.32.2",
         "ankigen": "workspace:*",
         "zod": "4.6.7",
@@ -67,7 +72,9 @@
       "name": "ankigen",
       "version": "0.0.0",
       "dependencies": {
-        "@ankigen/core": "workspace:*",
+        "fflate": "0.8.3",
+        "sql.js": "1.17.0",
+        "zod": "4.6.7",
       },
     },
   },
@@ -77,6 +84,8 @@
     "@ankigen/core": ["@ankigen/core@workspace:packages/core"],
 
     "@ankigen/example-browser": ["@ankigen/example-browser@workspace:examples/browser"],
+
+    "@ankigen/example-sdk": ["@ankigen/example-sdk@workspace:examples/sdk"],
 
     "@ankigen/mcp": ["@ankigen/mcp@workspace:packages/mcp"],
 

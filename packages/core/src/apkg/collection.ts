@@ -13,7 +13,8 @@ import {
   latexPostamble,
   latexPreamble,
 } from "./schema.ts";
-import { loadSql, type WasmSource } from "./sql.ts";
+import { loadSql } from "./sql.ts";
+import type { WasmSource } from "./wasm-source.ts";
 
 const fieldSeparator = "\u001f";
 const unsyncedUsn = -1;

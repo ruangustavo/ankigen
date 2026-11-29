@@ -1,0 +1,12 @@
+{
+  "name": "@ankigen/example-sdk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun --conditions ankigen-source index.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "ankigen": "workspace:*"
+  }
+}

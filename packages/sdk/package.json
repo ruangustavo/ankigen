@@ -5,13 +5,27 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./node": "./src/node.ts"
+    ".": {
+      "ankigen-source": "./src/index.ts",
+      "types": "./dist/types/sdk/src/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "ankigen-source": "./src/node.ts",
+      "types": "./dist/types/sdk/src/node.d.ts",
+      "default": "./dist/node.js"
+    }
   },
   "scripts": {
+    "build": "rm -rf dist && bun build src/index.ts --target browser --format esm --outdir dist -e zod -e fflate -e 'sql.js/*' && bun build src/node.ts --target node --format esm --outdir dist -e 'node:*' && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@ankigen/core": "workspace:*"
-  }
+    "fflate": "0.8.3",
+    "sql.js": "1.17.0",
+    "zod": "4.6.7"
+  },
+  "files": [
+    "dist"
+  ]
 }

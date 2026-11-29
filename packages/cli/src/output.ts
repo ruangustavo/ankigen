@@ -1,6 +1,8 @@
 import { determineAgent } from "@vercel/detect-agent";
-import type { BuildReport } from "ankigen";
+import type { BuildReport, NoteTypeDescription, PackageSpecJsonSchema, PackageSummary } from "ankigen";
 import pc from "picocolors";
+
+import type { HelpCatalog } from "./help-catalog.ts";
 
 export const outputFormats = ["text", "json"] as const;
 
@@ -35,7 +37,16 @@ export async function resolveFormat(argv: readonly string[]): Promise<OutputForm
   return isAgent ? "json" : "text";
 }
 
-export type CliReport = BuildReport;
+export type ValidationReport = PackageSummary & {
+  readonly valid: true;
+  readonly warnings: readonly string[];
+};
+
+export type NoteTypeCatalog = {
+  readonly noteTypes: readonly NoteTypeDescription[];
+};
+
+export type CliReport = BuildReport | ValidationReport | NoteTypeCatalog | PackageSpecJsonSchema | HelpCatalog;
 
 export function printJson(value: CliReport): void {
   process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
@@ -51,4 +62,12 @@ export function printFailure(format: OutputFormat, failure: CliFailure): void {
   const issueLines = (failure.issues ?? []).map((issue) => `  ${pc.dim(issue.path || "(root)")} ${issue.message}`);
 
   process.stderr.write(`${[pc.red(`error: ${failure.message}`), ...issueLines].join("\n")}\n`);
+}
+
+export function plural(count: number, noun: string): string {
+  return `${String(count)} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+export function printWarnings(warnings: readonly string[]): void {
+  for (const warning of warnings) process.stderr.write(`${pc.yellow("warning:")} ${warning}\n`);
 }

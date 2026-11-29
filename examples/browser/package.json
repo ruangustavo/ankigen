@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --port 4173 ./index.html",
+    "dev": "bun --conditions ankigen-source --port 4173 ./index.html",
     "typecheck": "tsc -p ."
   },
   "dependencies": {

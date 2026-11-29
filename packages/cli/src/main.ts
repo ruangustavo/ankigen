@@ -1,9 +1,14 @@
 import { Command, CommanderError, Option } from "@commander-js/extra-typings";
 
 import { buildCommand } from "./commands/build.ts";
-import { outputFormats, printFailure, resolveFormat } from "./output.ts";
+import { noteTypesCommand, schemaCommand } from "./commands/discovery.ts";
+import { validateCommand } from "./commands/validate.ts";
+import { helpCatalog } from "./help-catalog.ts";
+import { outputFormats, printFailure, printJson, resolveFormat } from "./output.ts";
 
-const format = await resolveFormat(process.argv.slice(2));
+const args = process.argv.slice(2);
+const format = await resolveFormat(args);
+const wantsHelp = args.includes("--help") || args.includes("-h");
 
 const program = new Command("ankigen")
   .description("Generate Anki decks (.apkg) from JSON package specs")
@@ -15,7 +20,15 @@ const program = new Command("ankigen")
       if (format === "text") write(message);
     },
   })
-  .addCommand(buildCommand(format));
+  .addCommand(buildCommand(format))
+  .addCommand(validateCommand(format))
+  .addCommand(schemaCommand())
+  .addCommand(noteTypesCommand(format));
+
+if (wantsHelp && format === "json") {
+  printJson(helpCatalog(program));
+  process.exit(0);
+}
 
 try {
   await program.parseAsync();

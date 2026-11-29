@@ -11,7 +11,7 @@ export type CliRun = {
 
 export function runCli(args: readonly string[], options: { readonly cwd: string; readonly stdin?: string }): Promise<CliRun> {
   return new Promise((resolve) => {
-    const child = execFile("bun", [cliEntry, ...args], { cwd: options.cwd }, (error, stdout, stderr) => {
+    const child = execFile("bun", ["--conditions", "ankigen-source", cliEntry, ...args], { cwd: options.cwd }, (error, stdout, stderr) => {
       resolve({ exitCode: error === null ? 0 : (child.exitCode ?? 1), stdout, stderr });
     });
 
