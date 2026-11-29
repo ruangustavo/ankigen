@@ -2,14 +2,31 @@
   "name": "@ankigen/mcp",
   "version": "0.0.0",
   "description": "MCP server for generating Anki decks (.apkg)",
+  "keywords": [
+    "anki",
+    "apkg",
+    "flashcards",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "homepage": "https://github.com/ruangustavo/ankigen#readme",
+  "bugs": "https://github.com/ruangustavo/ankigen/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruangustavo/ankigen.git",
+    "directory": "packages/mcp"
+  },
   "license": "MIT",
+  "author": "Ruan Gustavo",
   "type": "module",
   "bin": {
     "ankigen-mcp": "./dist/main.js"
   },
   "scripts": {
     "build": "rm -rf dist && bun build src/main.ts --target node --format esm --conditions ankigen-source --banner '#!/usr/bin/env node' --outfile dist/main.js",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "prepack": "cp ../../README.md ../../LICENSE .",
+    "postpack": "rm README.md LICENSE"
   },
   "files": [
     "dist"
@@ -18,5 +35,11 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "ankigen": "workspace:*",
     "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
