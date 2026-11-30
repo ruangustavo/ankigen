@@ -8,7 +8,11 @@ Generate Anki decks (`.apkg`) from TypeScript, the command line, or an AI agent 
 | `@ankigen/cli` | `ankigen` command. Builds decks from a JSON spec |
 | `@ankigen/mcp` | `ankigen-mcp` server. Lets an agent build decks |
 
-None of them is on npm yet. To try them, clone the repo and run `bun install && bun run build`.
+```sh
+npm install ankigen                                   # SDK
+npx @ankigen/cli build spanish.json -o spanish.apkg  # CLI, no install
+npm install -g @ankigen/cli                           # or keep the ankigen command around
+```
 
 ## Why not genanki
 
@@ -114,7 +118,7 @@ Output is text when a person runs the command in a terminal. It switches to JSON
 Add it to Claude Code:
 
 ```sh
-claude mcp add ankigen -- node /path/to/ankigen/packages/mcp/dist/main.js
+claude mcp add ankigen -- npx -y @ankigen/mcp
 ```
 
 Tools:
@@ -146,7 +150,7 @@ if (!result.ok) console.error(result.failure.kind); // "unreachable" | "not-anki
 The MCP server reads the address from `ANKICONNECT_URL`:
 
 ```sh
-claude mcp add ankigen -e ANKICONNECT_URL=http://127.0.0.1:8765 -- node /path/to/ankigen/packages/mcp/dist/main.js
+claude mcp add ankigen -e ANKICONNECT_URL=http://127.0.0.1:8765 -- npx -y @ankigen/mcp
 ```
 
 Under the hood, ankigen builds the same `.apkg` as `build` and asks AnkiConnect to import it with `importPackage`. Anki treats it like a manual import, so sending a note again updates it instead of adding a copy. `toAnki` is in `ankigen/node` because Anki reads the package from a temporary file.
