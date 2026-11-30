@@ -13,7 +13,7 @@ import {
 import { toAnki, toFile } from "ankigen/node";
 import { z } from "zod";
 
-const serverVersion = "0.0.0";
+import packageJson from "../package.json" with { type: "json" };
 
 const buildReport = {
   path: z.string().describe("Absolute path of the written .apkg"),
@@ -59,7 +59,7 @@ export type ServerOptions = {
 };
 
 export function createServer(options: ServerOptions = {}): McpServer {
-  const server = new McpServer({ name: "ankigen", version: serverVersion });
+  const server = new McpServer({ name: "ankigen", version: packageJson.version });
 
   server.registerTool(
     "create_apkg",
