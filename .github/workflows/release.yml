@@ -34,7 +34,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 26
+          node-version-file: mise.toml
           registry-url: https://registry.npmjs.org
 
       - name: Use an npm that supports trusted publishing
