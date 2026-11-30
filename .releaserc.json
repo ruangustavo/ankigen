@@ -1,0 +1,16 @@
+{
+  "branches": ["main"],
+  "tagFormat": "v${version}",
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/exec",
+      {
+        "verifyConditionsCmd": "npm --version",
+        "publishCmd": "bun scripts/publish.ts ${nextRelease.version}"
+      }
+    ],
+    "@semantic-release/github"
+  ]
+}

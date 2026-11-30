@@ -2,7 +2,22 @@
   "name": "ankigen",
   "version": "0.0.0",
   "description": "Generate Anki decks (.apkg) from TypeScript, in Node, Bun, browsers and edge runtimes",
+  "keywords": [
+    "anki",
+    "apkg",
+    "flashcards",
+    "spaced-repetition",
+    "genanki"
+  ],
+  "homepage": "https://github.com/ruangustavo/ankigen#readme",
+  "bugs": "https://github.com/ruangustavo/ankigen/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruangustavo/ankigen.git",
+    "directory": "packages/sdk"
+  },
   "license": "MIT",
+  "author": "Ruan Gustavo",
   "type": "module",
   "exports": {
     ".": {
@@ -18,7 +33,9 @@
   },
   "scripts": {
     "build": "rm -rf dist && bun build src/index.ts --target browser --format esm --outdir dist -e zod -e fflate -e 'sql.js/*' && bun build src/node.ts --target node --format esm --outdir dist -e 'node:*' && tsc -p tsconfig.build.json",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "prepack": "cp ../../README.md ../../LICENSE .",
+    "postpack": "rm README.md LICENSE"
   },
   "dependencies": {
     "fflate": "0.8.3",
@@ -27,5 +44,11 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "engines": {
+    "node": ">=22.14"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
